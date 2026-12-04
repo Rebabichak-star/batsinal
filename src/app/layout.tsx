@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 
 import './globals.css';
 
@@ -56,6 +57,7 @@ export default function RootLayout({
     >
       <body className="min-h-dvh flex flex-col bg-[#05060a] text-slate-100 selection:bg-[#FFE600] selection:text-[#05060a]">
         {children}
+        <Analytics />
       </body>
     </html>
   );
