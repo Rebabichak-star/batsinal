@@ -1,0 +1,6 @@
+{
+  "name": "Bat-Sinal do Time Humilde",
+  "description": "Convocação em tempo real do Time Humilde.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

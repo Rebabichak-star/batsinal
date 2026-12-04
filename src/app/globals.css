@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05060a;
+  --foreground: #f8fafc;
+  --bat-yellow: #ffe600;
+  --bat-yellow-dim: #d9b800;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-bat-yellow: var(--bat-yellow);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: #05060a;
+  color: #f8fafc;
+  color-scheme: dark;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes beam-sweep {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-12deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(12deg);
+  }
+}
+
+@keyframes beam-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes sky-disc-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 42px rgba(255, 230, 0, 0.38), 0 0 90px rgba(255, 230, 0, 0.2);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 64px rgba(255, 230, 0, 0.62), 0 0 130px rgba(255, 230, 0, 0.32);
+  }
+}
+
+@keyframes cloud-drift {
+  0%,
+  100% {
+    transform: translateX(-2%);
+  }
+  50% {
+    transform: translateX(2%);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+}
+
+.animate-beam-sweep {
+  animation: beam-sweep 11s ease-in-out infinite;
+}
+
+.animate-beam-pulse {
+  animation: beam-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-sky-disc-pulse {
+  animation: sky-disc-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-beam-sweep,
+  .animate-beam-pulse,
+  .animate-sky-disc-pulse,
+  .animate-cloud-drift,
+  .animate-ping,
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
